@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CERTIGO — Confianza Certificada | Formación profesional para docentes</title>
+<meta name="description" content="Cursos, diplomados y especializaciones con certificación universitaria para docentes, directores y profesionales de la educación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="certigo-logo.png">
+<style>
+
+/* ============================================================
+   0. DESIGN TOKENS — cambia aquí colores/tipografías globales
+   ============================================================ */
+:root{
+  --blue-900:#0E1442;
+  --blue-800:#161E6B;
+  --blue-700:#1E2A9E;
+  --blue-600:#2B39D4;   /* azul de marca (logo) */
+  --blue-500:#4A56E8;
+  --blue-100:#E7EAFC;
+  --blue-50:#F4F6FF;
+  --orange-600:#E85420;
+  --orange-500:#F0682E; /* naranja de marca (logo) */
+  --orange-400:#FF8A55;
+  --orange-50:#FFF1EA;
+  --ink:#12163B;
+  --gray-700:#454B66;
+  --gray-500:#6C7290;
+  --gray-300:#C7CBE3;
+  --gray-100:#EEF0FA;
+  --white:#FFFFFF;
+
+  --font-display:'Sora', system-ui, sans-serif;
+  --font-body:'Inter', system-ui, sans-serif;
+
+  --radius-lg:24px;
+  --radius-md:16px;
+  --radius-sm:10px;
+  --shadow-sm:0 2px 10px rgba(18,22,59,.06);
+  --shadow-md:0 12px 32px rgba(18,22,59,.10);
+  --shadow-lg:0 24px 60px rgba(18,22,59,.16);
+
+  --wrap:1180px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--white);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+h1,h2,h3,h4{font-family:var(--font-display);color:var(--blue-900);line-height:1.15;letter-spacing:-0.01em;}
+.container{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 20px;}
+:focus-visible{outline:3px solid var(--orange-500);outline-offset:3px;}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}}
+
+/* ============================================================
+   Signature element: "cinta doble" (double-chevron) del logo,
+   reutilizada como divisor / acento / etiqueta en toda la página
+   ============================================================ */
+.chevron-divider{
+  width:64px;height:22px;margin:0 auto 18px;
+  display:flex;flex-direction:column;gap:4px;
+}
+.chevron-divider span{
+  display:block;height:6px;border-radius:3px;
+  background:linear-gradient(90deg,var(--blue-600),var(--orange-500));
+  clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,50% 40%,0 100%);
+}
+.chevron-divider span:last-child{opacity:.55}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--font-display);font-weight:700;font-size:12.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--orange-600);
+  background:var(--orange-50);padding:7px 14px 7px 10px;border-radius:999px;
+}
+.eyebrow::before{
+  content:"";width:14px;height:10px;flex:none;
+  background:var(--orange-500);
+  clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,50% 45%,0 100%);
+}
+
+/* ============================================================
+   1. HEADER
+   ============================================================ */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--gray-100);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:72px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand img{height:60px;width:auto;}
+.main-nav{display:none;}
+.main-nav ul{display:flex;gap:32px;}
+.main-nav a{font-weight:600;font-size:15px;color:var(--gray-700);transition:color .2s;}
+.main-nav a:hover{color:var(--blue-600);}
+.header-actions{display:flex;align-items:center;gap:10px;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--font-display);font-weight:700;font-size:15px;
+  padding:13px 24px;border-radius:999px;transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:scale(.97);}
+.btn-primary{background:var(--blue-600);color:var(--white);box-shadow:0 8px 20px rgba(43,57,212,.28);}
+.btn-primary:hover{background:var(--blue-700);box-shadow:0 10px 24px rgba(43,57,212,.36);}
+.btn-whatsapp{background:#25D366;color:var(--white);box-shadow:0 8px 20px rgba(37,211,102,.30);}
+.btn-whatsapp:hover{background:#1FB859;}
+.btn-ghost{background:var(--white);color:var(--blue-700);border:1.5px solid var(--gray-300);}
+.btn-ghost:hover{border-color:var(--blue-600);color:var(--blue-600);}
+.btn-sm{padding:10px 18px;font-size:13.5px;}
+.btn-block{width:100%;}
+.icon-wa{width:18px;height:18px;flex:none;}
+
+.header-wa{display:none;}
+.hamburger{
+  display:flex;flex-direction:column;justify-content:center;gap:5px;
+  width:42px;height:42px;border-radius:10px;
+}
+.hamburger span{width:22px;height:2.5px;background:var(--blue-900);border-radius:2px;margin:0 auto;transition:transform .25s, opacity .25s;}
+.hamburger.active span:nth-child(1){transform:translateY(7.5px) rotate(45deg);}
+.hamburger.active span:nth-child(2){opacity:0;}
+.hamburger.active span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg);}
+
+.mobile-nav{
+  position:fixed;inset:72px 0 0 0;background:var(--white);z-index:99;
+  transform:translateX(100%);transition:transform .3s ease;
+  padding:28px 20px;overflow-y:auto;
+}
+.mobile-nav.open{transform:translateX(0);}
+.mobile-nav ul{display:flex;flex-direction:column;gap:4px;margin-bottom:24px;}
+.mobile-nav a{display:block;padding:16px 6px;font-weight:600;font-size:17px;border-bottom:1px solid var(--gray-100);color:var(--ink);}
+
+/* ============================================================
+   2. HERO
+   ============================================================ */
+.hero{
+  position:relative;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(240,104,46,.14), transparent 60%),
+    radial-gradient(900px 600px at -10% 10%, rgba(43,57,212,.10), transparent 55%),
+    var(--blue-50);
+  padding:44px 0 56px;
+  overflow:hidden;
+}
+.hero-grid{display:flex;flex-direction:column;gap:34px;}
+
+/* --- editable monthly banner strip --- */
+.month-banner{
+  position:relative;border-radius:var(--radius-lg);overflow:hidden;
+  box-shadow:var(--shadow-lg);
+  min-height:220px;display:flex;align-items:flex-end;
+}
+.month-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.month-banner::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg, rgba(14,20,66,.90) 15%, rgba(14,20,66,.55) 55%, rgba(14,20,66,.15) 100%);
+}
+.month-banner-content{position:relative;z-index:2;padding:28px 24px;color:var(--white);max-width:520px;}
+.month-banner-tag{
+  display:inline-block;background:var(--orange-500);color:var(--white);
+  font-family:var(--font-display);font-weight:700;font-size:11.5px;letter-spacing:.1em;
+  text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:12px;
+}
+.month-banner-content h2{color:var(--white);font-size:clamp(22px,5.4vw,34px);margin-bottom:8px;}
+.month-banner-content p{color:rgba(255,255,255,.85);font-size:15px;margin-bottom:16px;}
+
+.hero-copy h1{
+  font-size:clamp(30px,7vw,54px);font-weight:800;letter-spacing:-.02em;
+}
+.hero-copy h1 em{
+  font-style:normal;
+  background:linear-gradient(90deg,var(--blue-600),var(--orange-500));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-copy p.lead{
+  margin-top:16px;font-size:clamp(16px,2.4vw,19px);color:var(--gray-700);max-width:560px;line-height:1.6;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;}
+.hero-stats{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap;}
+.hero-stat b{display:block;font-family:var(--font-display);font-size:26px;color:var(--blue-700);}
+.hero-stat span{font-size:13px;color:var(--gray-500);}
+
+/* ============================================================
+   3. TRUST BAR (respaldo institucional resumido)
+   ============================================================ */
+.trust-bar{background:var(--white);padding:26px 0;border-bottom:1px solid var(--gray-100);}
+.trust-bar-inner{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;}
+.trust-label{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);}
+.trust-logos{display:flex;align-items:center;justify-content:center;gap:34px;flex-wrap:wrap;}
+.trust-logos img{height:34px;width:auto;filter:grayscale(1);opacity:.65;transition:filter .2s,opacity .2s;}
+.trust-logos img:hover{filter:none;opacity:1;}
+.trust-logos .txt-logo{font-family:var(--font-display);font-weight:700;color:var(--gray-500);font-size:15px;}
+
+/* ============================================================
+   4. SECTION shell
+   ============================================================ */
+.section{padding:68px 0;}
+.section-alt{background:var(--blue-50);}
+.section-head{text-align:center;max-width:640px;margin:0 auto 44px;}
+.section-head h2{font-size:clamp(26px,4.6vw,38px);margin-bottom:14px;}
+.section-head p{color:var(--gray-700);font-size:16.5px;line-height:1.6;}
+
+/* ============================================================
+   5. BENEFICIOS
+   ============================================================ */
+.benefits-grid{display:grid;grid-template-columns:1fr;gap:18px;}
+.benefit-card{
+  background:var(--white);border:1px solid var(--gray-100);border-radius:var(--radius-md);
+  padding:26px 22px;box-shadow:var(--shadow-sm);transition:transform .22s, box-shadow .22s;
+}
+.benefit-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
+.benefit-icon{
+  width:50px;height:50px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  background:var(--blue-100);color:var(--blue-700);
+}
+.benefit-icon svg{width:24px;height:24px;}
+.benefit-card:nth-child(2n) .benefit-icon{background:var(--orange-50);color:var(--orange-600);}
+.benefit-card h3{font-size:18px;margin-bottom:8px;}
+.benefit-card p{font-size:14.5px;color:var(--gray-700);line-height:1.55;}
+
+/* ============================================================
+   6. CURSOS DEL MES (data-driven via JS)
+   ============================================================ */
+.courses-grid{display:grid;grid-template-columns:1fr;gap:22px;}
+.course-card{
+  background:var(--white);border-radius:var(--radius-lg);overflow:hidden;
+  border:1px solid var(--gray-100);box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;transition:transform .22s, box-shadow .22s;
+}
+.course-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.course-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--blue-100);}
+.course-media img{width:100%;height:100%;object-fit:cover;}
+.course-badge{
+  position:absolute;top:14px;left:14px;z-index:2;
+  background:rgba(14,20,66,.85);color:var(--white);backdrop-filter:blur(4px);
+  font-family:var(--font-display);font-weight:700;font-size:11px;letter-spacing:.06em;
+  text-transform:uppercase;padding:6px 12px;border-radius:999px;
+}
+.course-badge.free{background:var(--orange-500);}
+.course-body{padding:22px 20px 20px;display:flex;flex-direction:column;gap:14px;flex:1;}
+.course-body h3{font-size:19px;line-height:1.3;}
+.course-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;}
+.course-meta-item{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:var(--gray-700);}
+.course-meta-item svg{width:16px;height:16px;flex:none;margin-top:1px;color:var(--blue-600);}
+.course-audience{
+  font-size:13px;color:var(--gray-500);background:var(--gray-100);
+  padding:9px 12px;border-radius:var(--radius-sm);line-height:1.4;
+}
+.course-audience b{color:var(--ink);}
+.course-body .btn{margin-top:4px;}
+
+/* ============================================================
+   7. RESPALDO INSTITUCIONAL (detalle)
+   ============================================================ */
+.backing-grid{display:grid;grid-template-columns:1fr;gap:16px;}
+.backing-card{
+  background:var(--white);border-radius:var(--radius-md);padding:26px;
+  border:1px solid var(--gray-100);text-align:center;box-shadow:var(--shadow-sm);
+}
+.backing-card img{height:56px;width:auto;margin:0 auto 16px;object-fit:contain;}
+.backing-card h4{font-size:16px;margin-bottom:6px;}
+.backing-card p{font-size:13.5px;color:var(--gray-700);line-height:1.5;}
+
+/* ============================================================
+   8. TESTIMONIOS
+   ============================================================ */
+.testi-track{display:flex;justify-content:center;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 40px 8px;margin:0 auto;}
+.testi-track::-webkit-scrollbar{height:6px;}
+.testi-track::-webkit-scrollbar-thumb{background:var(--gray-300);border-radius:99px;}
+.testi-card{
+  scroll-snap-align:start;flex:0 0 82%;
+  background:var(--white);border:1px solid var(--gray-100);border-radius:var(--radius-md);
+  padding:26px 22px;box-shadow:var(--shadow-sm);
+}
+.testi-stars{color:var(--orange-500);font-size:15px;letter-spacing:2px;margin-bottom:12px;}
+.testi-card p.quote{font-size:15px;color:var(--gray-700);line-height:1.6;margin-bottom:18px;}
+.testi-person{display:flex;align-items:center;gap:12px;}
+.testi-avatar{
+  width:44px;height:44px;border-radius:50%;flex:none;
+  background:linear-gradient(135deg,var(--blue-600),var(--orange-500));
+  display:flex;align-items:center;justify-content:center;color:var(--white);
+  font-family:var(--font-display);font-weight:700;font-size:15px;
+}
+.testi-person b{display:block;font-size:14.5px;color:var(--ink);}
+.testi-person span{font-size:12.5px;color:var(--gray-500);}
+
+/* ============================================================
+   9. FAQ
+   ============================================================ */
+.faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px;}
+.faq-item{background:var(--white);border:1px solid var(--gray-100);border-radius:var(--radius-md);overflow:hidden;}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:18px 20px;text-align:left;font-family:var(--font-display);font-weight:700;font-size:15.5px;color:var(--ink);
+}
+.faq-q .plus{
+  flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue-100);color:var(--blue-700);
+  display:flex;align-items:center;justify-content:center;font-size:18px;transition:transform .25s, background .25s, color .25s;
+}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);background:var(--orange-500);color:var(--white);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-a p{padding:0 20px 18px;font-size:14.5px;color:var(--gray-700);line-height:1.6;}
+
+/* ============================================================
+   10. CTA FINAL
+   ============================================================ */
+.cta-final{
+  position:relative;overflow:hidden;border-radius:var(--radius-lg);
+  background:linear-gradient(120deg,var(--blue-800),var(--blue-600) 60%, var(--orange-600));
+  padding:52px 26px;text-align:center;color:var(--white);
+}
+.cta-final::before{
+  content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;
+  background:rgba(255,255,255,.08);
+}
+.cta-final h2{color:var(--white);font-size:clamp(24px,5vw,36px);margin-bottom:12px;position:relative;}
+.cta-final p{color:rgba(255,255,255,.86);font-size:16px;max-width:520px;margin:0 auto 28px;position:relative;}
+.cta-final .btn-group{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;position:relative;}
+.cta-final .btn-primary{background:var(--white);color:var(--blue-700);box-shadow:0 10px 24px rgba(0,0,0,.18);}
+.cta-final .btn-primary:hover{background:var(--blue-50);}
+
+/* ============================================================
+   11. FOOTER
+   ============================================================ */
+.site-footer{background:var(--blue-900);color:rgba(255,255,255,.72);padding:56px 0 26px;}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:36px;margin-bottom:36px;}
+.footer-brand img{height:36px;margin-bottom:14px;}
+.footer-brand p{font-size:14px;line-height:1.6;max-width:320px;color:rgba(255,255,255,.6);}
+.footer-col h5{font-family:var(--font-display);color:var(--white);font-size:14.5px;margin-bottom:16px;letter-spacing:.02em;}
+.footer-col ul{display:flex;flex-direction:column;gap:11px;}
+.footer-col a{font-size:14px;transition:color .2s;}
+.footer-col a:hover{color:var(--white);}
+.footer-social{display:flex;gap:10px;margin-top:16px;}
+.footer-social a{
+  width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;transition:background .2s;
+}
+.footer-social a:hover{background:var(--orange-500);}
+.footer-social svg{width:17px;height:17px;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);padding-top:22px;
+  display:flex;flex-direction:column;gap:10px;font-size:12.5px;color:rgba(255,255,255,.5);
+  text-align:center;
+}
+
+/* ============================================================
+   Floating WhatsApp button (mobile-safe, non-blocking)
+   ============================================================ */
+.wa-float{
+  position:fixed;right:18px;bottom:18px;z-index:200;
+  width:58px;height:58px;border-radius:50%;background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 26px rgba(37,211,102,.45);
+  animation:pulse-wa 2.6s ease-in-out infinite;
+}
+.wa-float svg{width:28px;height:28px;color:#fff;}
+@keyframes pulse-wa{
+  0%,100%{box-shadow:0 10px 26px rgba(37,211,102,.45);}
+  50%{box-shadow:0 10px 26px rgba(37,211,102,.45),0 0 0 10px rgba(37,211,102,.14);}
+}
+
+/* ============================================================
+   12. RESPONSIVE — tablet & desktop
+   ============================================================ */
+@media (min-width:640px){
+  .benefits-grid{grid-template-columns:repeat(2,1fr);}
+  .courses-grid{grid-template-columns:repeat(2,1fr);}
+  .backing-grid{grid-template-columns:repeat(3,1fr);}
+  .testi-card{flex:0 0 62%;}
+  .footer-grid{grid-template-columns:1.2fr 1fr 1fr;}
+  .footer-bottom{flex-direction:row;justify-content:space-between;text-align:left;}
+}
+
+@media (min-width:900px){
+  .main-nav{display:block;}
+  .hamburger,.mobile-nav{display:none;}
+  .header-wa{display:inline-flex;}
+  .hero-grid{flex-direction:row-reverse;align-items:center;gap:52px;}
+  .hero-grid > *{flex:1;}
+  .month-banner{min-height:340px;}
+  .benefits-grid{grid-template-columns:repeat(4,1fr);}
+  .courses-grid{grid-template-columns:repeat(3,1fr);}
+  .backing-grid{grid-template-columns:repeat(3,1fr);}
+  .testi-card{flex:0 0 30%;}
+  .footer-grid{grid-template-columns:1.6fr 1fr 1fr 1fr;}
+}
+
+@media (min-width:1180px){
+  .section{padding:88px 0;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="brand">
+      <img src="certigo-logo.png" alt="CERTIGO — Confianza Certificada">
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="#cursos">Cursos del mes</a></li>
+        <li><a href="#beneficios">Beneficios</a></li>
+        <li><a href="#respaldo">Respaldo</a></li>
+        <li><a href="#testimonios">Testimonios</a></li>
+        <li><a href="#faq">Preguntas frecuentes</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a href="#" class="btn btn-whatsapp btn-sm js-wa-link header-wa">
+        <svg class="icon-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.93C21.96 6.45 17.5 2 12.04 2Zm5.8 14.19c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.61-.6-2.85-1.23-4.7-4.1-4.84-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.08.99-2.37.26-.28.57-.36.76-.36h.55c.18 0 .41-.07.64.49.24.57.81 1.98.88 2.12.07.14.11.31.02.5-.09.19-.14.31-.28.47-.14.16-.28.36-.4.48-.14.14-.28.28-.12.55.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.19-.28.37-.23.62-.14.26.09 1.64.77 1.92.91.28.14.47.21.53.33.07.12.07.68-.17 1.36Z"/></svg>
+        Escríbenos
+      </a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil">
+    <ul>
+      <li><a href="#cursos">Cursos del mes</a></li>
+      <li><a href="#beneficios">Beneficios</a></li>
+      <li><a href="#respaldo">Respaldo institucional</a></li>
+      <li><a href="#testimonios">Testimonios</a></li>
+      <li><a href="#faq">Preguntas frecuentes</a></li>
+    </ul>
+    <a href="#" class="btn btn-whatsapp btn-block js-wa-link">Inscribirme por WhatsApp</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="container hero-grid">
+
+      <div class="hero-copy">
+        <span class="eyebrow">Formación docente certificada</span>
+        <h1 style="margin-top:16px;">Impulsa tu carrera con <em>certificación universitaria</em></h1>
+        <p class="lead">Cursos, diplomados y especializaciones virtuales para docentes, directores y profesionales de la educación — respaldados por EDUCA y la Universidad Nacional "San Luis Gonzaga".</p>
+        <div class="hero-actions">
+          <a href="#cursos" class="btn btn-primary">Ver cursos del mes</a>
+          <a href="#" class="btn btn-whatsapp js-wa-link">
+            <svg class="icon-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.93C21.96 6.45 17.5 2 12.04 2Zm5.8 14.19c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.61-.6-2.85-1.23-4.7-4.1-4.84-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.08.99-2.37.26-.28.57-.36.76-.36h.55c.18 0 .41-.07.64.49.24.57.81 1.98.88 2.12.07.14.11.31.02.5-.09.19-.14.31-.28.47-.14.16-.28.36-.4.48-.14.14-.28.28-.12.55.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.19-.28.37-.23.62-.14.26.09 1.64.77 1.92.91.28.14.47.21.53.33.07.12.07.68-.17 1.36Z"/></svg>
+            Inscribirme por WhatsApp
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>+12,000</b><span>Docentes certificados</span></div>
+          <div class="hero-stat"><b>98%</b><span>Satisfacción de egresados</span></div>
+          <div class="hero-stat"><b>100%</b><span>Modalidad virtual</span></div>
+        </div>
+      </div>
+
+      <!-- BANNER EDITABLE DEL MES -->
+      <div class="month-banner" id="monthBanner">
+        <img id="monthBannerImg" src="hero-banner.jpg" alt="Convocatoria del mes CERTIGO">
+        <div class="month-banner-content">
+          <span class="month-banner-tag" id="monthBannerTag">Convocatoria de agosto</span>
+          <h2 id="monthBannerTitle">Convocatorias laborales 2027</h2>
+          <p id="monthBannerText">Formación profesional que impulsa oportunidades. Cursos, diplomados y certificación universitaria.</p>
+          <a href="#cursos" class="btn btn-primary btn-sm">Ver convocatoria</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= TRUST BAR ================= -->
+  <section class="trust-bar">
+    <div class="container trust-bar-inner">
+      <span class="trust-label">Respaldado por instituciones de confianza</span>
+      <div class="trust-logos">
+        <img src="certigo-logo.png" alt="CERTIGO">
+        <img src="educa-logo.png" alt="EDUCA">
+<img src="unica-logo.png" alt="Universidad Nacional San Luis Gonzaga">
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BENEFICIOS ================= -->
+  <section class="section" id="beneficios">
+    <div class="container">
+      <div class="section-head">
+        <div class="chevron-divider"><span></span><span></span></div>
+        <h2>¿Por qué estudiar en CERTIGO?</h2>
+        <p>Una plataforma pensada para el crecimiento profesional del sector educativo, con procesos claros y certificación de valor real.</p>
+      </div>
+      <div class="benefits-grid" id="benefitsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= CURSOS DEL MES ================= -->
+  <section class="section section-alt" id="cursos">
+    <div class="container">
+      <div class="section-head">
+        <div class="chevron-divider"><span></span><span></span></div>
+        <h2>Cursos del mes</h2>
+        <p>Convocatorias abiertas este mes. Cupos limitados — la lista se actualiza cada mes con nuevas fechas y temáticas.</p>
+      </div>
+      <div class="courses-grid" id="coursesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= RESPALDO INSTITUCIONAL ================= -->
+  <section class="section" id="respaldo">
+    <div class="container">
+      <div class="section-head">
+        <div class="chevron-divider"><span></span><span></span></div>
+        <h2>Respaldo institucional</h2>
+        <p>Cada certificación que emitimos está avalada por instituciones reconocidas en el ámbito educativo.</p>
+      </div>
+      <div class="backing-grid">
+        <div class="backing-card">
+          <img src="certigo-logo.png" alt="CERTIGO">
+          <h4>CERTIGO</h4>
+          <p>Plataforma de capacitación profesional continua para el sector educación.</p>
+        </div>
+        <div class="backing-card">
+          <img src="educa-logo.png" alt="EDUCA">
+          <h4>EDUCA</h4>
+          <p>Organización aliada especializada en programas de formación docente.</p>
+        </div>
+        <div class="backing-card">
+          <img src="unica-logo.png" alt="Universidad Nacional San Luis Gonzaga">
+          <h4>Certificación universitaria</h4>
+          <p>Programas avalados académicamente con validez institucional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIOS ================= -->
+  <section class="section section-alt" id="testimonios">
+    <div class="container">
+      <div class="section-head">
+        <div class="chevron-divider"><span></span><span></span></div>
+        <h2>Lo que dicen nuestros egresados</h2>
+        <p>Docentes y directores que ya fortalecieron su perfil profesional con CERTIGO.</p>
+      </div>
+    </div>
+    <div class="testi-track" id="testiTrack"></div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <div class="chevron-divider"><span></span><span></span></div>
+        <h2>Preguntas frecuentes</h2>
+        <p>Resolvemos las dudas más comunes antes de inscribirte.</p>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- ================= CTA FINAL ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-final">
+        <h2>Da el siguiente paso en tu carrera docente</h2>
+        <p>Cupos limitados en las convocatorias de este mes. Escríbenos por WhatsApp y una asesora te guiará en tu inscripción.</p>
+        <div class="btn-group">
+          <a href="#" class="btn btn-primary js-wa-link">
+            <svg class="icon-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.93C21.96 6.45 17.5 2 12.04 2Zm5.8 14.19c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.61-.6-2.85-1.23-4.7-4.1-4.84-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.08.99-2.37.26-.28.57-.36.76-.36h.55c.18 0 .41-.07.64.49.24.57.81 1.98.88 2.12.07.14.11.31.02.5-.09.19-.14.31-.28.47-.14.16-.28.36-.4.48-.14.14-.28.28-.12.55.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.19-.28.37-.23.62-.14.26.09 1.64.77 1.92.91.28.14.47.21.53.33.07.12.07.68-.17 1.36Z"/></svg>
+            Inscribirme por WhatsApp
+          </a>
+          <a href="#cursos" class="btn btn-ghost" style="background:transparent;border-color:rgba(255,255,255,.5);color:#fff;">Ver todos los cursos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="certigo-logo.png" alt="CERTIGO">
+        <p>Formación profesional certificada para docentes, directores y coordinadores del sector educativo.</p>
+        <div class="footer-social" aria-label="Redes sociales">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3H13.5V8.4c0-.87.24-1.46 1.5-1.46h1.6V4.34C16.3 4.24 15.28 4.15 14.1 4.15c-2.46 0-4.15 1.5-4.15 4.26v2.09H7.4v3h2.55V21h3.55Z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c2.68 0 3 .01 4.06.06 1.06.05 1.79.22 2.43.47.66.26 1.22.6 1.77 1.15.55.55.9 1.11 1.15 1.77.25.64.42 1.37.47 2.43.05 1.06.06 1.38.06 4.06s-.01 3-.06 4.06c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.64.25-1.37.42-2.43.47-1.06.05-1.38.06-4.06.06s-3-.01-4.06-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.25-.64-.42-1.37-.47-2.43C2.01 15 2 14.68 2 12s.01-3 .06-4.06c.05-1.06.22-1.79.47-2.43.26-.66.6-1.22 1.15-1.77A4.9 4.9 0 0 1 5.45 2.6c.64-.25 1.37-.42 2.43-.47C8.94 2.08 9.26 2.07 12 2.07Zm0 1.8c-2.63 0-2.94.01-3.98.06-.86.04-1.33.18-1.64.3-.41.16-.7.35-1.01.66-.31.31-.5.6-.66 1.01-.12.31-.26.78-.3 1.64C4.36 8.5 4.35 8.81 4.35 11.44v1.12c0 2.63.01 2.94.06 3.98.04.86.18 1.33.3 1.64.16.41.35.7.66 1.01.31.31.6.5 1.01.66.31.12.78.26 1.64.3 1.04.05 1.35.06 3.98.06s2.94-.01 3.98-.06c.86-.04 1.33-.18 1.64-.3.41-.16.7-.35 1.01-.66.31-.31.5-.6.66-1.01.12-.31.26-.78.3-1.64.05-1.04.06-1.35.06-3.98s-.01-2.94-.06-3.98c-.04-.86-.18-1.33-.3-1.64a2.72 2.72 0 0 0-.66-1.01 2.72 2.72 0 0 0-1.01-.66c-.31-.12-.78-.26-1.64-.3-1.04-.05-1.35-.06-3.98-.06Zm0 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 1.8a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4Zm4.68-2a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1Z"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.93C21.96 6.45 17.5 2 12.04 2Zm5.8 14.19c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.61-.6-2.85-1.23-4.7-4.1-4.84-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.08.99-2.37.26-.28.57-.36.76-.36h.55c.18 0 .41-.07.64.49.24.57.81 1.98.88 2.12.07.14.11.31.02.5-.09.19-.14.31-.28.47-.14.16-.28.36-.4.48-.14.14-.28.28-.12.55.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.19-.28.37-.23.62-.14.26.09 1.64.77 1.92.91.28.14.47.21.53.33.07.12.07.68-.17 1.36Z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Navegación</h5>
+        <ul>
+          <li><a href="#cursos">Cursos del mes</a></li>
+          <li><a href="#beneficios">Beneficios</a></li>
+          <li><a href="#respaldo">Respaldo institucional</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contacto</h5>
+        <ul>
+          <li><a href="#" class="js-wa-link">WhatsApp: +51 900 000 000</a></li>
+          <li><a href="mailto:contacto@certigo.edu">contacto@certigo.edu</a></li>
+          <li><a href="#">Lima, Perú</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Institucional</h5>
+        <ul>
+          <li><a href="#">CERTIGO</a></li>
+          <li><a href="#">EDUCA</a></li>
+          <li><a href="#">Universidad Nacional "San Luis Gonzaga"</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CERTIGO. Confianza Certificada. Todos los derechos reservados.</span>
+      <span>Formación profesional que impulsa oportunidades.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Botón flotante de WhatsApp -->
+<a href="#" class="wa-float js-wa-link" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.93C21.96 6.45 17.5 2 12.04 2Zm5.8 14.19c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.61-.6-2.85-1.23-4.7-4.1-4.84-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.08.99-2.37.26-.28.57-.36.76-.36h.55c.18 0 .41-.07.64.49.24.57.81 1.98.88 2.12.07.14.11.31.02.5-.09.19-.14.31-.28.47-.14.16-.28.36-.4.48-.14.14-.28.28-.12.55.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.19-.28.37-.23.62-.14.26.09 1.64.77 1.92.91.28.14.47.21.53.33.07.12.07.68-.17 1.36Z"/></svg>
+</a>
+
+<script>
+/* ============================================================================
+   PANEL DE CONTENIDO EDITABLE — actualiza esto cada mes.
+   No es necesario tocar el resto del archivo: HTML/CSS permanecen igual,
+   solo cambia lo que está dentro de este objeto CONFIG.
+   ============================================================================ */
+const CONFIG = {
+
+  // --- Número de WhatsApp institucional (formato internacional, sin +) ---
+  whatsappNumber: "51981307030",
+  whatsappMessage: "Hola, quiero información sobre los cursos de CERTIGO de este mes.",
+
+  // --- Banner principal del mes (hero) ---
+  monthBanner: {
+    image: "hero-banner.jpg",
+    tag: "Convocatoria de agosto",
+    title: "Convocatorias laborales 2027",
+    text: "Formación profesional que impulsa oportunidades. Cursos, diplomados, especializaciones y certificación universitaria."
+  },
+
+  // --- Beneficios / por qué elegir CERTIGO ---
+  benefits: [
+    {
+      title: "Certificación universitaria",
+      text: "Programas avalados por instituciones académicas de prestigio, con validez real para tu carrera.",
+      icon: "cert"
+    },
+    {
+      title: "100% virtual y flexible",
+      text: "Estudia a tu ritmo, desde cualquier lugar, sin dejar de cumplir con tus responsabilidades docentes.",
+      icon: "laptop"
+    },
+    {
+      title: "Docentes especializados",
+      text: "Formadores con experiencia real en el aula, enfocados en aplicación práctica del conocimiento.",
+      icon: "teacher"
+    },
+    {
+      title: "Confianza certificada",
+      text: "Más de 12,000 profesionales de la educación ya confían en CERTIGO para su desarrollo continuo.",
+      icon: "shield"
+    }
+  ],
+
+  // --- Cursos del mes: agrega, edita o elimina objetos de este arreglo ---
+  courses: [
+    {
+      image: "curso-lectura.jpg",
+      badge: "Gratuito",
+      free: true,
+      name: "Desarrollo de la Lectura y Escritura Creativa",
+      date: "05 de agosto",
+      schedule: "6:00 pm – 8:00 pm",
+      modality: "Virtual",
+      duration: "4 semanas",
+      audience: "Docentes de nivel primaria"
+    },
+    {
+      image: "curso-tic.jpg",
+      badge: "Certificación especializada",
+      free: false,
+      name: "Integración de las TIC en el Proceso de Enseñanza-Aprendizaje",
+      date: "03 de agosto",
+      schedule: "7:00 pm – 9:00 pm",
+      modality: "Virtual",
+      duration: "6 semanas",
+      audience: "Docentes de nivel secundaria"
+    },
+    {
+      image: "curso-lectura.jpg",
+      badge: "Diplomado",
+      free: false,
+      name: "Liderazgo y Gestión Educativa para Directores",
+      date: "10 de agosto",
+      schedule: "6:30 pm – 8:30 pm",
+      modality: "Virtual",
+      duration: "8 semanas",
+      audience: "Directores y coordinadores"
+    }
+	  ,
+{
+    image: "curso-ascenso.jpg",
+    badge: "Nuevo",
+    free: false,
+    name: "Ascenso en la Carrera Pública Magisterial",
+    date: "18 de agosto",
+    schedule: "7:00 pm - 9:00 pm",
+    modality: "Virtual",
+    duration: "8 semanas",
+    audience: "Docentes nombrados"
+},
+{
+    image: "curso-inicial.jpg",
+    badge: "Diplomado",
+    free: false,
+    name: "Estrategias Pedagógicas para Educación Inicial",
+    date: "22 de agosto",
+    schedule: "6:30 pm - 8:30 pm",
+    modality: "Virtual",
+    duration: "6 semanas",
+    audience: "Docentes de Educación Inicial"
+},
+{
+    image: "curso-evaluacion.jpg",
+    badge: "Especialización",
+    free: false,
+    name: "Evaluación Formativa por Competencias",
+    date: "28 de agosto",
+    schedule: "7:00 pm - 9:00 pm",
+    modality: "Virtual",
+    duration: "5 semanas",
+    audience: "Docentes de todos los niveles"
+}
+  ],
+
+
+  // --- Testimonios ---
+  testimonials: [
+    { name: "María Fernández", role: "Docente de primaria", quote: "El diplomado me dio herramientas que aplico desde la primera semana en el aula. La certificación se nota en mi hoja de vida." },
+    { name: "Carlos Rojas", role: "Coordinador académico", quote: "El respaldo universitario fue justo lo que buscaba para validar mi especialización ante el ministerio." },
+    { name: "Lucía Vargas", role: "Directora de institución educativa", quote: "Proceso de inscripción rápido y atención cercana por WhatsApp. Recomiendo CERTIGO a todo mi equipo docente." }
+  ],
+
+  // --- Preguntas frecuentes ---
+  faqs: [
+    { q: "¿Los cursos tienen costo?", a: "Algunos cursos son completamente gratuitos y otros tienen una inversión accesible. El precio y las condiciones de cada convocatoria se indican en su tarjeta correspondiente." },
+    { q: "¿Cómo recibo mi certificado?", a: "Al finalizar y aprobar el curso recibirás tu certificado digital con el respaldo institucional correspondiente, listo para descargar." },
+    { q: "¿Las clases son en vivo o grabadas?", a: "La mayoría de programas se dictan en vivo por videoconferencia y quedan grabados para que puedas repasar el contenido cuando lo necesites." },
+    { q: "¿Puedo inscribirme si no soy docente?", a: "Sí. Aunque priorizamos al personal educativo, muchos cursos están abiertos a cualquier profesional interesado en capacitación continua." },
+    { q: "¿Cómo me inscribo?", a: "Escríbenos por WhatsApp usando el botón de inscripción; una asesora te guiará en todo el proceso." }
+  ]
+};
+
+/* ============================================================================
+   Renderizado — no es necesario editar debajo de esta línea
+   ============================================================================ */
+const ICONS = {
+  cert:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M6 10v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>`,
+  laptop:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4.5" width="16" height="10.5" rx="1.2"/><path d="M2.5 19.5h19"/></svg>`,
+  teacher:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7.5" r="3.2"/><path d="M5 20.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5"/></svg>`,
+  shield:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.2 5 5.8v5.4c0 4.6 3 8.1 7 9.6 4-1.5 7-5 7-9.6V5.8L12 3.2Z"/><path d="m9.2 12.1 2 2 3.6-3.9"/></svg>`,
+  calendar:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>`,
+  clock:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`,
+  pin:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.3 7-11.5A7 7 0 0 0 5 9.5C5 14.7 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.3"/></svg>`,
+  hourglass:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3.5h12M6 20.5h12M7 3.5c0 5 10 5 10 8.5S7 15.5 7 20.5M17 3.5c0 5-10 5-10 8.5s10 3.5 10 8.5"/></svg>`
+};
+
+function waLink(){
+  return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(CONFIG.whatsappMessage)}`;
+}
+document.querySelectorAll(".js-wa-link").forEach(a=>{a.setAttribute("href",waLink());a.setAttribute("target","_blank");a.setAttribute("rel","noopener noreferrer");});
+// Banner del mes
+document.getElementById("monthBannerImg").src = CONFIG.monthBanner.image;
+document.getElementById("monthBannerTag").textContent = CONFIG.monthBanner.tag;
+document.getElementById("monthBannerTitle").textContent = CONFIG.monthBanner.title;
+document.getElementById("monthBannerText").textContent = CONFIG.monthBanner.text;
+
+// Beneficios
+document.getElementById("benefitsGrid").innerHTML = CONFIG.benefits.map(b=>`
+  <div class="benefit-card">
+    <div class="benefit-icon">${ICONS[b.icon] || ICONS.cert}</div>
+    <h3>${b.title}</h3>
+    <p>${b.text}</p>
+  </div>
+`).join("");
+
+// Cursos
+document.getElementById("coursesGrid").innerHTML = CONFIG.courses.map(c=>`
+  <article class="course-card">
+    <div class="course-media">
+      <span class="course-badge ${c.free ? "free" : ""}">${c.badge}</span>
+      <img src="${c.image}" alt="${c.name}" loading="lazy">
+    </div>
+    <div class="course-body">
+      <h3>${c.name}</h3>
+      <div class="course-meta">
+        <div class="course-meta-item">${ICONS.calendar}<span>${c.date}</span></div>
+        <div class="course-meta-item">${ICONS.clock}<span>${c.schedule}</span></div>
+        <div class="course-meta-item">${ICONS.pin}<span>${c.modality}</span></div>
+        <div class="course-meta-item">${ICONS.hourglass}<span>${c.duration}</span></div>
+      </div>
+      <div class="course-audience"><b>Dirigido a:</b> ${c.audience}</div>
+      <a href="${waLink()}" class="btn btn-primary btn-block">Inscribirme por WhatsApp</a>
+    </div>
+  </article>
+`).join("");
+
+// Testimonios
+document.getElementById("testiTrack").innerHTML = CONFIG.testimonials.map(t=>`
+  <div class="testi-card">
+    <div class="testi-stars">★★★★★</div>
+    <p class="quote">"${t.quote}"</p>
+    <div class="testi-person">
+      <div class="testi-avatar">${t.name.split(" ").map(n=>n[0]).slice(0,2).join("")}</div>
+      <div><b>${t.name}</b><span>${t.role}</span></div>
+    </div>
+  </div>
+`).join("");
+
+// FAQ
+document.getElementById("faqList").innerHTML = CONFIG.faqs.map((f,i)=>`
+  <div class="faq-item" data-i="${i}">
+    <button class="faq-q" aria-expanded="false">
+      <span>${f.q}</span><span class="plus">+</span>
+    </button>
+    <div class="faq-a"><p>${f.a}</p></div>
+  </div>
+`).join("");
+
+document.querySelectorAll(".faq-q").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    const item = btn.closest(".faq-item");
+    const answer = item.querySelector(".faq-a");
+    const isOpen = item.classList.contains("open");
+    document.querySelectorAll(".faq-item.open").forEach(o=>{
+      if(o!==item){ o.classList.remove("open"); o.querySelector(".faq-a").style.maxHeight = null; o.querySelector(".faq-q").setAttribute("aria-expanded","false"); }
+    });
+    item.classList.toggle("open", !isOpen);
+    btn.setAttribute("aria-expanded", String(!isOpen));
+    answer.style.maxHeight = !isOpen ? answer.scrollHeight+"px" : null;
+  });
+});
+
+// Menú móvil
+const hamburgerBtn = document.getElementById("hamburgerBtn");
+const mobileNav = document.getElementById("mobileNav");
+hamburgerBtn.addEventListener("click", ()=>{
+  const open = mobileNav.classList.toggle("open");
+  hamburgerBtn.classList.toggle("active", open);
+  hamburgerBtn.setAttribute("aria-expanded", String(open));
+  document.body.style.overflow = open ? "hidden" : "";
+});
+document.querySelectorAll(".mobile-nav a").forEach(a=>a.addEventListener("click", ()=>{
+  mobileNav.classList.remove("open");
+  hamburgerBtn.classList.remove("active");
+  document.body.style.overflow = "";
+}));
+</script>
+</body>
+</html>
